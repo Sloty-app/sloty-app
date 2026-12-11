@@ -92,6 +92,10 @@ const BookingSchema = new mongoose.Schema({
 
   notes:        { type: String,  default: "", maxlength: [500, "Notes can be at most 500 characters"] },
   cancelReason: { type: String,  default: "", maxlength: [300, "Reason can be at most 300 characters"] },
+  // What happened to the customer's money on cancellation. Undeclared, these
+  // were silently dropped on save, so the owner never saw the refund line.
+  refundStatus: { type: String,  enum: ["", "refunded_to_wallet", "forfeited"], default: "" },
+  refundAmount: { type: Number,  default: 0 },
   reminderSent: { type: Boolean, default: false },
   otp:          { type: String,  default: "" },
   otpVerified:  { type: Boolean, default: false },

@@ -62,7 +62,9 @@ exports.login = async (req, res) => {
 exports.getMe = async (req, res) => {
   try {
     const user = await User.findById(req.user.id);
-    res.status(200).json({ success:true, user });
+    // "id" as well as "_id", like the login response: the app joins its live
+    // "user:<id>" room with it, and after a page refresh that was undefined.
+    res.status(200).json({ success:true, user: { ...user.toObject(), id: user._id } });
   } catch (err) {
     console.error("GET ME ERROR:", err);
     res.status(500).json({ success:false, message:"Server error", detail: process.env.NODE_ENV==="development"?err.message:undefined });

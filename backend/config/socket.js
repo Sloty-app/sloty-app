@@ -10,6 +10,7 @@ const { Server } = require("socket.io");
 const jwt   = require("jsonwebtoken");
 const User  = require("../models/User");
 const Store = require("../models/Store");
+const Booking = require("../models/Booking");
 
 let io;
 
@@ -52,15 +53,17 @@ function initSocket(server) {
   io.on("connection", (socket) => {
     console.log(`🔌 Socket connected: ${socket.id}`);
 
-    // Only your own user room, or a store room for a store you own.
+    // Only your own user room, or a store's room for one day if you own the
+    // store or have an active booking there that day (live queue position).
     socket.on("join", async (room) => {
       if (typeof room !== "string") return;
       try {
         let allowed = room === `user:${socket.userId}`;
-        const storeRoom = room.match(/^store:([0-9a-f]{24}):\d{4}-\d{2}-\d{2}$/);
+        const storeRoom = room.match(/^store:([0-9a-f]{24}):(\d{4}-\d{2}-\d{2})$/);
         if (!allowed && storeRoom) {
           const user = await User.findById(socket.userId).select("role");
-          allowed = user?.role === "admin" || !!(await Store.exists({ _id: storeRoom[1], owner: socket.userId }));
+          allowed = user?.role === "admin" || !!(await Store.exists({ _id: storeRoom[1], owner: socket.userId }))
+            || !!(await Booking.exists({ store: storeRoom[1], date: storeRoom[2], customer: socket.userId, status: { $in: ["confirmed", "in_progress"] } }));
         }
         if (!allowed) return;
         socket.join(room);
