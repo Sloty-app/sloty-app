@@ -176,8 +176,8 @@ html, body {
 .cat-row { overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; touch-action: pan-x pan-y; }
 
 /* Logged-in app on desktop (>=1024px): the bottom tab bar becomes a
-   left sidebar, the shell widens, list screens (home, stores, favorites,
-   bookings — marked .desk-wide) use the whole page with multi-column
+   left sidebar, the shell widens, list screens (home, stores, favorites
+   — marked .desk-wide) use the whole page with multi-column
    grids, and every other screen (booking flow, store detail, profile,
    ...) stays a comfortable centered column so nothing stretches across
    a 1400px window. Phones and tablets under 1024px are untouched. */

@@ -12,13 +12,15 @@ export default function MyBookingsScreen({
   setTab, tab
 }) {
   return (
-    <div key="bookings" className="screen-enter desk-wide" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif", paddingBottom:100 }}>
+    <div key="bookings" className="screen-enter desk-narrow" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif", paddingBottom:100 }}>
       {ToastEl}
       {ReviewSheet}
       {CancelSheet}
       {RescheduleSheet}
       <TopBar title="My Bookings" sub={bookingsLoading ? "Loading..." : `${myBookings.length} bookings`} onBack={() => setTab("home")} />
-      <div className="store-grid" style={{ padding:16 }}>
+      {/* A single readable column on desktop too: a booking card stretched
+          across a wide grid (one booking filled the whole row) looked oversized. */}
+      <div style={{ padding:16 }}>
         {bookingsLoading ? <BookingListSkeleton count={3} /> : myBookings.length===0 ? (
           <EmptyState
             icon={ClipboardList}
