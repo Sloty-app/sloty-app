@@ -452,7 +452,7 @@ export default function OwnerApp() {
   const CatIcon = cat.Icon;
 
   return (
-    <div style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif", paddingBottom:20 }}>
+    <div className="desk-col" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif", paddingBottom:20 }}>
 
       {/* Header */}
       <div style={{ background:`linear-gradient(135deg,${C.sec},#2D1B4E)`, padding:"44px 20px 20px", borderBottomLeftRadius:28, borderBottomRightRadius:28 }}>
@@ -495,10 +495,7 @@ export default function OwnerApp() {
         </div>
       )}
 
-      {/* Dashboard and Analytics use desktop grids; every other tab is a
-          single column of cards and forms, kept to a readable width on
-          wide screens (desk-col only applies from 1024px up). */}
-      <div className={tab==="dashboard"||tab==="analytics" ? undefined : "desk-inner"} style={{ padding:"16px 16px 100px" }}>
+      <div style={{ padding:"16px 16px 100px" }}>
 
         {/* ── Dashboard ── */}
         {tab==="dashboard" && (

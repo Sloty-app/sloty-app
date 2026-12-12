@@ -14,7 +14,7 @@ export default function StoresScreen({
   storeOffersMap, storesByArea, tab, toggleFavorite, userArea, userCity, viewMode
 }) {
   return (
-    <div key="stores" className="screen-enter desk-wide" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif", paddingBottom:100 }}>
+    <div key="stores" className="screen-enter" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif", paddingBottom:100 }}>
       {ToastEl}
       <TopBar title={selCat?.name||selGroup?.name||"All Services"} sub={userArea||userCity||"Near You"} onBack={() => {setScreen("home");setTab("home");setSelCat(null);setSelGroup(null);setSearch("");}} />
       <div style={{ padding:"14px 16px 0" }}>

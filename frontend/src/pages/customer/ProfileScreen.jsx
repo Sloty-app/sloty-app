@@ -11,7 +11,7 @@ export default function ProfileScreen({
   showReferral, showToast, tab, user, userArea, userCity, walletBalance
 }) {
   return (
-    <div key="profile" className="screen-enter desk-narrow" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif", paddingBottom:80 }}>
+    <div key="profile" className="screen-enter" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif", paddingBottom:80 }}>
       <div style={{ background:`linear-gradient(135deg,${C.pri},#E0406A)`, padding:"44px 20px 32px", borderBottomLeftRadius:32, borderBottomRightRadius:32 }}>
         <div style={{ display:"flex", gap:16, alignItems:"center" }}>
           <div style={{ width:64, height:64, borderRadius:"50%", background:"rgba(255,255,255,0.25)", display:"flex", alignItems:"center", justifyContent:"center", fontSize:28, color:"#fff", fontWeight:900 }}>{user.name?.charAt(0)}</div>

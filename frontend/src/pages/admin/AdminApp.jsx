@@ -217,7 +217,7 @@ export default function AdminApp() {
   });
 
   return (
-    <div style={{ minHeight:"100vh", background:"#0F0F1A", fontFamily:"'Nunito',sans-serif", paddingBottom:20 }}>
+    <div className="desk-col" style={{ minHeight:"100vh", background:"#0F0F1A", fontFamily:"'Nunito',sans-serif", paddingBottom:20 }}>
 
       {/* Header */}
       <div style={{ background:"linear-gradient(135deg,#1A1A2E,#2D1B4E)", padding:"44px 20px 20px", borderBottomLeftRadius:28, borderBottomRightRadius:28 }}>
@@ -249,8 +249,7 @@ export default function AdminApp() {
         </div>
       )}
 
-      {/* Overview uses desktop grids; the list tabs stay a readable width. */}
-      <div className={tab==="overview" ? undefined : "desk-inner"} style={{ padding:"16px 16px 100px" }}>
+      <div style={{ padding:"16px 16px 100px" }}>
         {loading ? <Loader text="Loading..." /> : (
           <>
             {/* ── Overview ── */}

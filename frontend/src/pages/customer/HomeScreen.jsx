@@ -19,7 +19,7 @@ export default function HomeScreen({
   userArea, userCity
 }) {
   return (
-    <div key="home" className="screen-enter desk-wide" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif", paddingBottom:100 }}>
+    <div key="home" className="screen-enter" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif", paddingBottom:100 }}>
       {ToastEl}
       <div style={{ background:`linear-gradient(135deg,${C.pri} 0%,${C.priDark} 100%)`, padding:"48px 20px 20px", borderBottomLeftRadius:36, borderBottomRightRadius:36 }}>
         <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:14 }}>

@@ -12,7 +12,7 @@ export default function MyBookingsScreen({
   setTab, tab
 }) {
   return (
-    <div key="bookings" className="screen-enter desk-narrow" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif", paddingBottom:100 }}>
+    <div key="bookings" className="screen-enter" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif", paddingBottom:100 }}>
       {ToastEl}
       {ReviewSheet}
       {CancelSheet}

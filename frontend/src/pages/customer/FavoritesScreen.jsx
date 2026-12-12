@@ -9,7 +9,7 @@ export default function FavoritesScreen({
   storeOffersMap, tab, toggleFavorite
 }) {
   return (
-    <div key="favorites" className="screen-enter desk-wide" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif", paddingBottom:100 }}>
+    <div key="favorites" className="screen-enter" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif", paddingBottom:100 }}>
       {ToastEl}
       <TopBar title="My Favorites" sub={`${favStores.filter(s=>favoriteIds.has(s._id)).length} saved stores`} onBack={() => {setScreen("home");setTab("profile");}} />
       <div className="store-grid" style={{ padding:"16px" }}>
