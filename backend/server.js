@@ -146,12 +146,33 @@ app.use("/api/", limiter);
 
 // Sensitive endpoints get a much tighter budget than the general API
 // limiter above — 200 req/15min per IP is fine for normal browsing but
-// does almost nothing to slow down password/OTP guessing, since an
-// attacker gets 200 attempts in the same window. This caps login,
-// registration, OTP, and payment-verification attempts specifically.
-const authLimiter = rateLimit({ windowMs: 15*60*1000, max: 20, message: { success: false, message: "Too many attempts. Please try again later." } });
-app.use("/api/auth", authLimiter);
-app.use("/api/payments", authLimiter);
+// does almost nothing to slow down password/OTP guessing.
+//
+// Only the sign-in steps are limited this tightly. This used to cover all
+// of /api/auth and /api/payments, including GET /auth/me, which runs on
+// every page load: a few reloads (or several people on one Wi-Fi/mobile
+// network sharing an IP) used up the 20, /auth/me failed, and the app
+// logged the user out.
+const tooMany = { success: false, message: "Too many attempts. Please try again later." };
+// Login: only failed attempts count, so guessing is still capped but many
+// people signing in successfully from one network are never blocked.
+const loginLimiter = rateLimit({ windowMs: 15*60*1000, max: 20, skipSuccessfulRequests: true, message: tooMany });
+app.post(["/api/auth/login", "/api/auth/google", "/api/auth/firebase-login"], loginLimiter);
+// Sign-up: every attempt counts (each success creates an account).
+const registerLimiter = rateLimit({ windowMs: 15*60*1000, max: 20, message: tooMany });
+app.post("/api/auth/register", registerLimiter);
+// Payments are signed-in requests, so count them per account (by token)
+// rather than per IP. Requests with no token fall back to the IP.
+const paymentLimiter = rateLimit({
+  windowMs: 15*60*1000, max: 30, message: tooMany,
+  keyGenerator: (req) => {
+    const auth = req.headers.authorization || "";
+    return auth.startsWith("Bearer ")
+      ? "tok:" + require("crypto").createHash("sha256").update(auth.slice(7)).digest("hex")
+      : "ip:" + req.ip;
+  },
+});
+app.use("/api/payments", paymentLimiter);
 
 // Images go to Cloudinary and only their links come here, so 1 MB is plenty
 // (12 MB let one request push a 5 MB avatar into the database).
