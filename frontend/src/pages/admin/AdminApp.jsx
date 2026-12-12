@@ -249,7 +249,8 @@ export default function AdminApp() {
         </div>
       )}
 
-      <div style={{ padding:"16px 16px 100px" }}>
+      {/* Overview uses desktop grids; the list tabs stay a readable width. */}
+      <div className={tab==="overview" ? undefined : "desk-inner"} style={{ padding:"16px 16px 100px" }}>
         {loading ? <Loader text="Loading..." /> : (
           <>
             {/* ── Overview ── */}

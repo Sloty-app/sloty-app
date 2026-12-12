@@ -8,7 +8,7 @@ export default function CreateStoreScreen({
   setRegPhotos, setServices, setShowReg, showReg, success, user
 }) {
   return (
-    <div style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif" }}>
+    <div className="desk-col" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif" }}>
       <div style={{ background:`linear-gradient(135deg,${C.sec},#2D1B4E)`, padding:"44px 20px 24px", borderBottomLeftRadius:28, borderBottomRightRadius:28 }}>
         <div style={{ display:"flex", justifyContent:"space-between", alignItems:"center" }}>
           <div>

@@ -24,7 +24,7 @@ export default function TermsOfService({ onBack } = {}) {
   const lastUpdated = "22 July 2026";
 
   return (
-    <div style={{ minHeight: "100vh", background: "#F0F2F8", fontFamily: "'Nunito',sans-serif" }}>
+    <div className="desk-col" style={{ minHeight: "100vh", background: "#F0F2F8", fontFamily: "'Nunito',sans-serif" }}>
       {/* Header */}
       <div style={{ background: `linear-gradient(100deg,${C.pri},#DB2777)`, padding: "52px 20px 28px" }}>
         <button onClick={handleBack} style={{ background: "rgba(255,255,255,0.2)", border: "none", borderRadius: 12, width: 36, height: 36, display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", marginBottom: 16 }}>

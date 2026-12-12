@@ -1155,14 +1155,14 @@ export default function CustomerApp() {
   if (legalOverlay === "privacy") return <Suspense fallback={<Loader text="Loading..." />}><PrivacyPolicy onBack={() => setLegalOverlay(null)} /></Suspense>;
 
   if (showSettings) return (
-    <div style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif", paddingBottom:40 }}>
+    <div className="desk-col" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif", paddingBottom:40 }}>
       <TopBar title="Settings" sub="Sloty" onBack={() => setShowSettings(false)} />
       <div style={{ padding:20 }}><CustomerSettings user={user} onLogout={logout} onOpenLegal={setLegalOverlay} /></div>
     </div>
   );
 
   if (showLocPicker) return (
-    <div style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif" }}>
+    <div className="desk-col" style={{ minHeight:"100vh", background:C.bg, fontFamily:"'Nunito',sans-serif" }}>
       <TopBar title="Change Location" sub="Sloty" onBack={() => setShowLocPicker(false)} />
       <div style={{ padding:20 }}>
         <Card>
