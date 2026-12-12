@@ -83,6 +83,29 @@ function Shell({ children }) {
     return () => { el.classList.remove("entry-page", "app-desktop", "role-customer", "role-owner", "role-admin"); };
   }, [isEntryPage, isMain, role]);
 
+  // Each page gets its own tab title, and sign-in pages ask search engines
+  // not to list them (they hold nothing worth finding).
+  useEffect(() => {
+    if (checking) return;
+    const roleName = pathname.match(/^\/auth\/(owner|admin)/)?.[1];
+    const title =
+      pathname === "/privacy" ? "Privacy Policy — Sloty"
+      : pathname === "/terms" ? "Terms of Service — Sloty"
+      : pathname.startsWith("/auth/") ? (roleName === "owner" ? "Store owner sign in — Sloty" : roleName === "admin" ? "Admin sign in — Sloty" : "Sign in — Sloty")
+      : role === "owner" ? "Store dashboard — Sloty"
+      : role === "admin" ? "Admin — Sloty"
+      : role === "customer" ? "Book a slot — Sloty"
+      : "Sloty — Book salon, clinic & garage slots near you";
+    document.title = title;
+    let robots = document.querySelector('meta[name="robots"]');
+    if (pathname.startsWith("/auth/")) {
+      if (!robots) { robots = document.createElement("meta"); robots.name = "robots"; document.head.appendChild(robots); }
+      robots.content = "noindex";
+    } else if (robots) robots.remove();
+    const canonical = document.querySelector('link[rel="canonical"]');
+    if (canonical) canonical.href = new URL(pathname === "/privacy" || pathname === "/terms" ? pathname : "/", canonical.href).href;
+  }, [pathname, role, checking]);
+
   return <div className={`app-shell${isEntryPage ? " app-shell--entry" : ""}${isMain ? " app-shell--main" : ""}`}>{children}</div>;
 }
 

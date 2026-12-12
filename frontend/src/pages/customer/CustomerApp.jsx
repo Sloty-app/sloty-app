@@ -12,6 +12,22 @@ import CategoryIllustration from "../../components/CategoryArt";
 // that belongs in the bundle every customer downloads just to see the
 // home screen.
 const BookingAssistant = lazy(() => import("../../components/BookingAssistant"));
+
+// Razorpay's checkout script, fetched once, the first time someone pays.
+let razorpayScript = null;
+const loadRazorpay = () => {
+  if (window.Razorpay) return Promise.resolve();
+  if (!razorpayScript) {
+    razorpayScript = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.src = "https://checkout.razorpay.com/v1/checkout.js";
+      s.onload = () => resolve();
+      s.onerror = () => { razorpayScript = null; s.remove(); reject(new Error("Razorpay failed to load")); };
+      document.head.appendChild(s);
+    });
+  }
+  return razorpayScript;
+};
 const CustomerChatModal = lazy(() => import("../../components/CustomerChatModal"));
 const ReferralScreen = lazy(() => import("../../components/ReferralScreen"));
 const PrivacyPolicy = lazy(() => import("../PrivacyPolicy"));
@@ -1326,8 +1342,10 @@ export default function CustomerApp() {
       return;
     }
 
-    if (!window.Razorpay) {
-      setErr("Payment system is still loading — please try again in a moment.");
+    // Loaded only when someone actually pays, instead of on every page
+    // (it blocked the first screen of the whole site).
+    try { await loadRazorpay(); } catch {
+      setErr("Couldn't load the payment page. Check your connection and try again.");
       return;
     }
 

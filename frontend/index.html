@@ -6,7 +6,28 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/files/icon-16x16.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#8B5CF6" />
-    <meta name="description" content="Sloty — Skip the wait. Book your slot at salons, clinics, and services near you." />
+    <meta name="description" content="Book a time at salons, clinics, dentists, opticians and garages near you, and skip the queue. See live wait times, get a token, and get a reminder when it's time to leave." />
+    <link rel="canonical" href="__SITE_URL__/" />
+
+    <!-- Link previews (WhatsApp, Facebook, LinkedIn, X). __SITE_URL__ is
+         filled in at build time from VITE_SITE_URL (see vite.config.js). -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Sloty" />
+    <meta property="og:title" content="Sloty — Skip the wait. Book your slot." />
+    <meta property="og:description" content="Book a time at salons, clinics and garages near you, and skip the queue." />
+    <meta property="og:url" content="__SITE_URL__/" />
+    <meta property="og:image" content="__SITE_URL__/files/icon-512x512.png" />
+    <meta property="og:image:width" content="512" />
+    <meta property="og:image:height" content="512" />
+    <meta property="og:image:alt" content="Sloty logo" />
+    <meta property="og:locale" content="en_IN" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Sloty — Skip the wait. Book your slot." />
+    <meta name="twitter:description" content="Book a time at salons, clinics and garages near you, and skip the queue." />
+    <meta name="twitter:image" content="__SITE_URL__/files/icon-512x512.png" />
+    <script type="application/ld+json">
+      {"@context":"https://schema.org","@type":"WebApplication","name":"Sloty","url":"__SITE_URL__/","applicationCategory":"LifestyleApplication","operatingSystem":"Any","description":"Book a time at salons, clinics and garages near you, and skip the queue.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"}}
+    </script>
 
     <!-- PWA manifest — enables "Add to Home Screen" on Android/Chrome -->
     <link rel="manifest" href="/manifest.json" />
@@ -21,8 +42,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Sloty" />
 
-    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
-    <title>Sloty — Skip the Wait</title>
+    <title>Sloty — Book salon, clinic &amp; garage slots near you</title>
   </head>
   <body>
     <div id="root"></div>
